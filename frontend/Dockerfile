@@ -13,5 +13,6 @@ COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY nginx/start.sh /usr/local/bin/start-nginx
 RUN chmod +x /usr/local/bin/start-nginx
 ENTRYPOINT ["/usr/local/bin/start-nginx"]
+CMD ["nginx", "-g", "daemon off;"]
 ENV PORT=80 BACKEND_HOST=backend:8000
 EXPOSE 80
