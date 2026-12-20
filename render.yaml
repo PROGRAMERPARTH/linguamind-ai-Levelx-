@@ -25,6 +25,8 @@ services:
           property: connectionString
       - key: RATE_LIMIT_ENABLED
         value: "true"
+      - key: FRONTEND_URL
+        value: https://linguamind-levelx-web.onrender.com
       - key: SECRET_KEY
         generateValue: true
 
@@ -37,11 +39,8 @@ services:
     dockerContext: ./frontend
     healthCheckPath: /
     envVars:
-      - key: BACKEND_HOST
-        fromService:
-          name: linguamind-levelx-api
-          type: web
-          property: hostport
+      - key: BACKEND_ORIGIN
+        value: https://linguamind-levelx-api.onrender.com
 
 databases:
   - name: linguamind-levelx-db
