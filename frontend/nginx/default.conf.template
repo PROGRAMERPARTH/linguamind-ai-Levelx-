@@ -4,9 +4,11 @@ server {
     root /usr/share/nginx/html;
     index index.html;
     client_max_body_size 3m;
+    resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
 
     location /api/ {
-        proxy_pass http://${BACKEND_HOST};
+        set $api_backend http://${BACKEND_HOST};
+        proxy_pass $api_backend;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -14,11 +16,13 @@ server {
     }
 
     location = /health {
-        proxy_pass http://${BACKEND_HOST}/health;
+        set $api_backend http://${BACKEND_HOST};
+        proxy_pass $api_backend;
     }
 
     location = /ready {
-        proxy_pass http://${BACKEND_HOST}/ready;
+        set $api_backend http://${BACKEND_HOST};
+        proxy_pass $api_backend;
     }
 
     location / {

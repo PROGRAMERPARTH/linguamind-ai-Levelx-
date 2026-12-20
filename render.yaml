@@ -35,7 +35,7 @@ services:
     plan: free
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: ./frontend
-    healthCheckPath: /health
+    healthCheckPath: /
     envVars:
       - key: BACKEND_HOST
         fromService:
