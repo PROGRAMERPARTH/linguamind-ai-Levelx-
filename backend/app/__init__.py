@@ -1,0 +1,1 @@
+"""LINGUAMIND AI backend package."""
