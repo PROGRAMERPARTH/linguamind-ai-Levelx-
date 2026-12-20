@@ -1,5 +1,6 @@
 from uuid import uuid4
 from fastapi.testclient import TestClient
+from app.core.config import Settings
 from app.main import app
 
 
@@ -100,6 +101,11 @@ def test_readiness_and_request_security_headers():
         assert response.headers["x-content-type-options"] == "nosniff"
         assert response.headers["x-frame-options"] == "DENY"
         assert len(response.headers["x-request-id"]) == 36
+
+
+def test_render_postgres_urls_use_installed_psycopg_driver():
+    assert Settings(database_url="postgresql://user:pass@db.example/linguamind").database_url == "postgresql+psycopg://user:pass@db.example/linguamind"
+    assert Settings(database_url="postgres://user:pass@db.example/linguamind").database_url == "postgresql+psycopg://user:pass@db.example/linguamind"
 
 
 def test_password_reset_is_single_use_and_revokes_refresh_sessions(monkeypatch):

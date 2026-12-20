@@ -40,6 +40,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       RATE_LIMIT_ENABLED: "true"
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      PORT: 8000
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
@@ -75,6 +76,9 @@ services:
 
   frontend:
     build: ./frontend
+    environment:
+      PORT: 80
+      BACKEND_HOST: backend:8000
     ports:
       - "5173:80"
     depends_on:

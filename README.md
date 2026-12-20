@@ -55,6 +55,12 @@ docker compose up --build
 
 Docker runs PostgreSQL, Redis, a one-shot Alembic migration service, the FastAPI service, and the static frontend. Compose waits for migrations and service health checks before starting dependent services. Redis-backed request limits are enabled in Compose; standalone local development leaves them disabled unless Redis is running.
 
+## Render demo deployment
+
+The root `render.yaml` defines a free demo stack for the FastAPI API, reverse-proxied frontend, Redis-compatible Key Value, and PostgreSQL. Deploy the Blueprint from the Render Dashboard using the GitHub repository. The frontend and API share one public origin; the Blueprint generates the API signing key automatically.
+
+**Free-tier limitation:** Render's free PostgreSQL expires after 30 days and is deleted after its upgrade grace period; free web services can sleep when idle and free Key Value has no persistence. Use only demo data and upgrade PostgreSQL before relying on saved learner records. SMTP, AI, speech, and object-storage providers remain optional and are not configured by this Blueprint.
+
 ## Verification
 
 ```powershell

@@ -11,6 +11,7 @@
 - Private `.txt`/`.md` tutor ingestion, owner-scoped document management, grounded local retrieval/citations, an optional configured OpenAI answer path, Redis-backed auth throttling, `/ready`, request IDs, security headers, and Compose health checks are implemented.
 - Added SMTP-configurable password reset with hashed one-time tokens, expiration, session revocation, neutral unknown-account responses, and a reset page.
 - Tutor documents can optionally persist source uploads in a configured S3-compatible bucket; text chunks remain in the database for retrieval.
+- Render free-demo Blueprint and same-origin API proxy are prepared; the deployment itself still requires linking the repository to an authenticated Render workspace.
 
 ## Remaining before production deployment
 
